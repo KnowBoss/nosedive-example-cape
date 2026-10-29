@@ -1,0 +1,15 @@
+{
+	"name": "nosedive-example-cape",
+	"version": "0.0.0",
+	"private": true,
+	"description": "An example nosedive cape: a kind named like core's, cape, made from ideas with make, and a seed action named like core's.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"typescript": "^5.9.0"
+	}
+}
