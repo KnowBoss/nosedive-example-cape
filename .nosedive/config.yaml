@@ -1,4 +1,6 @@
 id: 01a18548-5614-7a09-b69a-a045915ecbef
-last-migration: 01a175db-f8d6-7926-b240-29e8caa38e94
 roots:
   - kb/01a18548-5614-7a09-b69a-a045915ecbef.md
+migrations:
+  - 01a175db-f8d6-7926-b240-29e8caa38e94
+  - 01a19f0c-888e-79b7-ae28-66e1e45a7493
