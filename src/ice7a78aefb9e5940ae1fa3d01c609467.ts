@@ -19,6 +19,6 @@ export async function ice7a78aefb9e5940ae1fa3d01c609467(args: Args, ctx: Ctx): P
 	const made = findKbDoc(hero.kbDir, minted.id)!;
 	made.yaml.set("links", [{ [link]: { rel: "from.idea" } }]);
 	writeKbDoc(made.path, made.yaml, made.body);
-	commitFiles(hero.dir, [made.path], `make(${minted.name}): made from idea ${String(idea.fm.name)}`);
+	commitFiles(hero.dir, [made.path], `make(${minted.name}): made from idea ${String(idea.fm.name)}`, ctx.capes[0]!.version);
 	ctx.out(relative(ctx.cwd, made.path).replace(/\\/g, "/"));
 }
