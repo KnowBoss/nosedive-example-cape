@@ -34,10 +34,14 @@ function hero(doc: string, other: string): { dir: string; out: string[]; ctx: Ct
 	for (const [kb, text] of [[join(dir, "kb"), doc], [join(dir, "workspace", "data", "kb"), other]] as const) {
 		writeFileSync(join(kb, `${/^id: (\S+)$/m.exec(text)![1]}.md`), text);
 	}
+	// A repo of data is found where git tracks its docs, so data is a git repo of its own.
+	const data = join(dir, "workspace", "data");
+	git(data, "init", "-q", "-b", "main");
+	git(data, "add", "-A");
 	git(dir, "add", "-A");
 	git(dir, "commit", "-q", "-m", "hero");
 	const out: string[] = [];
-	return { dir, out, ctx: { cwd: dir, out: (text) => void out.push(text), err: () => {}, stdin: async () => "", capes: [] } };
+	return { dir, out, ctx: { cwd: dir, out: (text) => void out.push(text), err: () => {}, stdin: async () => "", capes: [{ version: "0.0.0-test" }] as never } };
 }
 
 const doc = (kind: string, id: string, gist: string) => `---\nkind: ${kind}\nid: ${id}\nname: n-${id.slice(-6)}\ngist: "${gist}"\n---\n`;
